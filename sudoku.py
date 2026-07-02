@@ -1,7 +1,7 @@
 board = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
     [6, 0, 0, 1, 0, 5, 0, 0, 0],
-    [0, 0, 9, 0, 0, 0, 0, 0, 0],
+    [0, 0, 9, 0, 0, 0, 1, 4, 5],
     [0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -9,7 +9,10 @@ board = [
     [0, 0, 0, 0, 0, 0, 0, 0, 0],
     [1, 2, 3, 4, 5, 6, 7, 8, 9]
 ]
-
+def print_board(board):
+    for row in board:
+        print(row)
+    
 def is_valid(board, row, col, num):
     box_row = (row // 3) * 3
     box_col = (col // 3) * 3
@@ -28,29 +31,16 @@ def is_valid(board, row, col, num):
         return False
     
     return True
-
-def find_empty_cell(board):
-    cell_row = 0
-    cell_col = 0
-    cell = None
-    found_cell = False
-    #find the empty cell
-    for i in range(9):
-        for j in range(9):
-            if(board[i][j] == 0):
-                cell_row = i
-                cell_col = j
-                found_cell = True
-                break    
-        if(found_cell):
-            break
-    if(found_cell):
-        cell = (cell_row, cell_col)   
-    return cell
     
 def solve(board, index=0):
+    if index == 0:
+        print('Puzzle starts')
+        print_board(board)
+
     if index == 81:
-        print('Puzzle is solved!', board)
+        print('Puzzle is solved!')
+        print_board(board)
+        
         return True
 
     row = index // 9
@@ -70,7 +60,6 @@ def solve(board, index=0):
                 board[row][col] = 0
 
     return False
-        
-        
+
 if(__name__ == "__main__"):
     (solve(board))
